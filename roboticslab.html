@@ -53,6 +53,15 @@
     .lab-split { display: grid; grid-template-columns: 1fr 2.2fr; gap: 1.3rem; align-items: start; }
     .lab-gallery figure.tall img { aspect-ratio: 4 / 5; }
     @media (max-width: 720px) { .lab-pair, .lab-split { grid-template-columns: 1fr; } }
+    .lab-gallery video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .results-wrap { max-width: 47rem; margin: 2.4rem auto 0; }
+    .resource-block { max-width: 47rem; margin: 2.4rem auto 0; }
+    .resource-block h3 { font-size: 1.05rem; margin-bottom: 0.8rem; }
+    .resource-list { list-style: disc; padding-left: 1.5rem; margin: 0; }
+    .resource-list li { margin-bottom: 0.6rem; font-size: 0.92rem; }
+    .resource-list a { color: var(--color-primary); font-weight: 500; }
+    .resource-list a:hover { text-decoration: underline; }
+    .resource-note { font-size: 0.8rem; color: var(--color-text-muted); margin-left: 0.4rem; }
   </style>
 </head>
 <body>
@@ -313,6 +322,85 @@
 </section>
 
 <section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Example Student Project</h2>
+    </div>
+    <div class="purpose-copy">
+      <p class="lead">In the final project of EE 473/ECE 573 in Fall 2026, student teams turned the WidowX AI
+        stations into vision-guided robots. Each team calibrated an Intel RealSense D435 camera fixed beside
+        its arm, then located the camera relative to the robot base by hand-eye calibration. With that
+        calibration the team closed a visual servoing loop: the controller measures, in pixels, how far the
+        gripper is in the image from where it should be, and moves the joints to drive that error to zero,
+        so that the gripper hovers above a target block and follows it when the block moves.</p>
+      <p class="lead">In the last stage, an open-vocabulary detector, OWLv2, replaced the printed marker on
+        the block. Given only the text prompt "a small yellow toy block", it finds a plain block in each
+        frame, running on the station's GPU. A safety layer checks every command before it reaches the arm:
+        it limits joint speeds, keeps the gripper inside a workspace box, and stops the arm when the
+        camera's detections stop arriving. The tracking videos and the results below are from the team at
+        Station 4.</p>
+    </div>
+    <div class="lab-gallery" style="margin-top:2.4rem;">
+      <figure class="wide">
+        <video autoplay muted loop playsinline aria-label="A WidowX AI arm moves a calibration board through a series of poses while a camera on a tripod watches it; a monitor shows the camera image with the detected board corners.">
+          <source src="assets/videos/lab-handeye-calibration.mp4" type="video/mp4">
+        </video>
+        <figcaption><strong>Hand-eye calibration.</strong> The arm moves the calibration board on its gripper
+          through a set of poses while the fixed camera detects the board's corners, shown on the monitor.
+          Pairing each camera measurement with the arm's forward kinematics locates the camera relative to
+          the robot base.</figcaption>
+      </figure>
+      <div class="lab-pair">
+        <figure class="half">
+          <video autoplay muted loop playsinline aria-label="Camera view: a hand slides a block with a printed marker across the table, and the gripper follows it, leaving a green trace.">
+            <source src="assets/videos/visual-servo-marker.mp4" type="video/mp4">
+          </video>
+          <figcaption><strong>Marker target, from the camera.</strong> The block is slid across the table by
+            hand and the arm follows it. The green trace is the gripper's path in the image.</figcaption>
+        </figure>
+        <figure class="half">
+          <video autoplay muted loop playsinline aria-label="Camera view: a hand moves a plain yellow block, and the gripper follows it.">
+            <source src="assets/videos/visual-servo-detector.mp4" type="video/mp4">
+          </video>
+          <figcaption><strong>Text-prompted detector, from the camera.</strong> OWLv2 finds the plain yellow
+            block from its prompt, and the arm follows the block as it moves.</figcaption>
+        </figure>
+      </div>
+      <div class="lab-pair">
+        <figure class="half">
+          <img src="assets/images/lab/station-camera-setup.jpg" loading="lazy"
+               alt="A WidowX AI arm with a calibration board on its gripper, a yellow block with a printed marker on the table, and a RealSense camera on a tripod.">
+          <figcaption><strong>The setup.</strong> A calibration board is mounted on the gripper, the block
+            carries a printed marker, and the camera on the tripod stays fixed.</figcaption>
+        </figure>
+        <figure class="half">
+          <img src="assets/images/lab/station-top-view.jpg" loading="lazy"
+               alt="Top view of the gripper and its calibration board just above the yellow marked block, with the camera tripod at the left.">
+          <figcaption><strong>Top view.</strong> The gripper, with its board, above the marked
+            block.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="spec-wrap results-wrap">
+    <table class="spec-table">
+      <tr><th>Station 4 measurement</th><th>Result</th></tr>
+      <tr><td>Camera calibration: reprojection error on held-out images</td><td>0.52 px</td></tr>
+      <tr><td>Hand-eye calibration: mean error at five fresh poses</td><td>2.0 mm</td></tr>
+      <tr><td>Visual servoing: time to settle within 2 px of the target</td><td>5.3 s</td></tr>
+      <tr><td>Detector: median latency on the station's RTX 5080</td><td>77 ms</td></tr>
+      <tr><td>Watchdog: block out of view to a zero command</td><td>144 ms</td></tr>
+    </table>
+    </div>
+    <div class="resource-block">
+      <h3>Additional resources</h3>
+      <ul class="resource-list">
+        <li><a href="https://github.com/profshrestha/ee473-573/tree/main/projects/project-04-visual-servoing" target="_blank" rel="noopener">Project 4: Hand-Eye Calibration and Visual Servoing</a> <span class="resource-note">(assignment, EE 473/ECE 573 course repository)</span></li>
+        <li><a href="https://arxiv.org/abs/2306.09683" target="_blank" rel="noopener">Scaling Open-Vocabulary Object Detection</a> <span class="resource-note">(Minderer, Gritsenko &amp; Houlsby, 2023; introduces OWLv2)</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="section" style="background:rgba(27,58,92,0.03);">
   <div class="container" style="text-align:center;">
     <h2 style="margin-bottom:0.8rem;">Visit the lab</h2>
     <p style="color:var(--color-text-muted);max-width:60ch;margin:0 auto 1.8rem;">

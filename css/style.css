@@ -457,6 +457,19 @@ p  { line-height: 1.7; }
   color: var(--color-text-muted);
   line-height: 1.6;
 }
+.teaching-notice-body { flex: 1 1 0; min-width: 0; }
+.teaching-notice-media { flex: 0 0 300px; margin: 0; }
+.teaching-notice-media video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+@media (max-width: 768px) {
+  .teaching-notice { flex-wrap: wrap; }
+  .teaching-notice-media { flex-basis: 100%; }
+}
 
 .impact-section { background: var(--color-primary); color: #fff; }
 .impact-section .section-header h2 { color: #fff; }
