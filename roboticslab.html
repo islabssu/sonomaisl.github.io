@@ -54,6 +54,11 @@
     .lab-gallery figure.tall img { aspect-ratio: 4 / 5; }
     @media (max-width: 720px) { .lab-pair, .lab-split { grid-template-columns: 1fr; } }
     .lab-gallery video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .section.demo-band { padding-block: 2.6rem; background: rgba(27,58,92,0.03); }
+    .demo-link { text-align: center; margin-top: 1.4rem; font-size: 0.95rem; }
+    .demo-link a { color: var(--color-primary); font-weight: 600; }
+    .demo-link a:hover { text-decoration: underline; }
+    #example-project { scroll-margin-top: var(--nav-h); }
     .results-wrap { max-width: 47rem; margin: 2.4rem auto 0; }
     .resource-block { max-width: 47rem; margin: 2.4rem auto 0; }
     .resource-block h3 { font-size: 1.05rem; margin-bottom: 0.8rem; }
@@ -106,6 +111,32 @@
     </div>
   </div>
 </div>
+
+<section class="section demo-band">
+  <div class="container">
+    <div class="lab-gallery">
+      <div class="lab-pair">
+        <figure class="half">
+          <video autoplay muted loop playsinline aria-label="Camera view: a hand slides a block with a printed marker across the table, and the gripper follows it, leaving a green trace.">
+            <source src="assets/videos/visual-servo-marker.mp4" type="video/mp4">
+          </video>
+          <figcaption><strong>Following a marked block.</strong> The view from the fixed camera as the block
+            is slid across the table by hand and the arm follows it. The green trace is the gripper's path in
+            the image.</figcaption>
+        </figure>
+        <figure class="half">
+          <video autoplay muted loop playsinline aria-label="Camera view: a hand moves a plain yellow block, and the gripper follows it.">
+            <source src="assets/videos/visual-servo-detector.mp4" type="video/mp4">
+          </video>
+          <figcaption><strong>Following a block found from a text prompt.</strong> An open-vocabulary
+            detector finds the plain yellow block from the prompt "a small yellow toy block", and the arm
+            follows it as it moves.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <p class="demo-link"><a href="#example-project">See the example student project &darr;</a></p>
+  </div>
+</section>
 
 <section class="section">
   <div class="container">
@@ -321,7 +352,7 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="example-project">
   <div class="container">
     <div class="section-header">
       <h2>Example Student Project</h2>
@@ -337,8 +368,8 @@
         the block. Given only the text prompt "a small yellow toy block", it finds a plain block in each
         frame, running on the station's GPU. A safety layer checks every command before it reaches the arm:
         it limits joint speeds, keeps the gripper inside a workspace box, and stops the arm when the
-        camera's detections stop arriving. The tracking videos and the results below are from the team at
-        Station 4.</p>
+        camera's detections stop arriving. The tracking videos at the top of this page and the results below
+        are from the team at Station 4.</p>
     </div>
     <div class="lab-gallery" style="margin-top:2.4rem;">
       <figure class="wide">
@@ -350,22 +381,6 @@
           Pairing each camera measurement with the arm's forward kinematics locates the camera relative to
           the robot base.</figcaption>
       </figure>
-      <div class="lab-pair">
-        <figure class="half">
-          <video autoplay muted loop playsinline aria-label="Camera view: a hand slides a block with a printed marker across the table, and the gripper follows it, leaving a green trace.">
-            <source src="assets/videos/visual-servo-marker.mp4" type="video/mp4">
-          </video>
-          <figcaption><strong>Marker target, from the camera.</strong> The block is slid across the table by
-            hand and the arm follows it. The green trace is the gripper's path in the image.</figcaption>
-        </figure>
-        <figure class="half">
-          <video autoplay muted loop playsinline aria-label="Camera view: a hand moves a plain yellow block, and the gripper follows it.">
-            <source src="assets/videos/visual-servo-detector.mp4" type="video/mp4">
-          </video>
-          <figcaption><strong>Text-prompted detector, from the camera.</strong> OWLv2 finds the plain yellow
-            block from its prompt, and the arm follows the block as it moves.</figcaption>
-        </figure>
-      </div>
       <div class="lab-pair">
         <figure class="half">
           <img src="assets/images/lab/station-camera-setup.jpg" loading="lazy"
