@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leader-Follower Teleoperation for Imitation Learning | Intelligent Systems Lab</title>
+  <meta name="description" content="Leader-follower teleoperation on open-source SO-101 robot arms, collecting demonstrations to train an Action Chunking Transformer (ACT) imitation learning policy.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/logo/favicon-32.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/logo/isl-mark.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/logo/apple-touch-icon.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .project-detail-media { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); margin-bottom: 2rem; }
+    .project-detail-media video, .project-detail-media img { width: 100%; display: block; }
+    .back-link { display: inline-block; margin-bottom: 1.5rem; font-size: 0.85rem; color: var(--color-text-muted); }
+    .back-link:hover { color: var(--color-primary); }
+    .resource-list { list-style: disc; padding-left: 1.5rem; }
+    .resource-list li { margin-bottom: 0.6rem; }
+    .resource-list a { color: var(--color-primary); font-weight: 500; }
+    .resource-list a:hover { text-decoration: underline; }
+    .resource-note { font-size: 0.8rem; color: var(--color-text-muted); margin-left: 0.4rem; }
+      .photo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 2rem 0; }
+    .photo-pair figure { margin: 0; }
+    .photo-pair img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); }
+    .photo-pair figcaption { margin-top: 0.5rem; font-size: 0.8rem; line-height: 1.5; color: var(--color-text-muted); }
+    @media (max-width: 600px) { .photo-pair { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <img src="../assets/logo/isl-logo.svg" alt="Intelligent Systems Lab">
+    </a>
+    <ul class="nav-links">
+      <li><a href="../research.html">Research</a></li>
+      <li><a href="../people.html">People</a></li>
+      <li><a href="../publications.html">Publications</a></li>
+      <li><a href="../join.html">Join</a></li>
+      <li><a href="../donate.html">Give</a></li>
+      <li><a href="https://www.linkedin.com/in/sudhirshrestha/" target="_blank" rel="noopener">Contact</a></li>
+    </ul>
+    <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-mobile">
+    <a href="../research.html">Research</a>
+    <a href="../people.html">People</a>
+    <a href="../publications.html">Publications</a>
+    <a href="../join.html">Join</a>
+    <a href="../donate.html">Give</a>
+    <a href="https://www.linkedin.com/in/sudhirshrestha/" target="_blank" rel="noopener">Contact</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="container">
+    <span class="badge badge-active">Active</span>
+    <span class="project-years" style="color:rgba(255,255,255,0.78); margin-left:0.6rem;">2026–present</span>
+    <h1>Leader-Follower Teleoperation for Imitation Learning</h1>
+    <p>Collecting teleoperated demonstrations on open-source SO-101 arms to train an imitation learning policy.</p>
+  </div>
+</div>
+
+<section class="section" style="background:var(--color-bg)">
+  <div class="container" style="max-width:800px">
+    <a class="back-link" href="../research.html">← Back to Research</a>
+
+    <div class="project-detail-media">
+      <video autoplay muted loop playsinline>
+        <source src="../assets/videos/teleop-so101-demo.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <p>This project builds a leader-follower teleoperation system from two SO-101 arms, an open-source, 3D-printed design from Hugging Face's LeRobot project. Each arm has six servo motors: five for the joints (shoulder pan, shoulder lift, elbow flex, wrist flex and wrist roll) and one for the gripper. The leader arm uses lower-torque servos, so that an operator can move it easily by hand, and the follower arm uses higher-torque servos and repeats the leader's motion to carry out the task. A bus servo adapter connects both arms to the computer over USB.</p>
+
+    <div class="photo-pair">
+      <figure>
+        <img src="../assets/images/projects/teleop-so101-1.jpg" alt="SO-101 follower arm with a camera mounted on its wrist, beside a green cube, with the leader arm at the far end of the table" loading="lazy">
+        <figcaption>Follower arm, with a camera mounted on its wrist. The leader arm is at the far end of the table.</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/images/projects/teleop-so101-2.jpg" alt="SO-101 leader arm with a handle in the foreground, with a green cube and the follower arm at the far end of the table" loading="lazy">
+        <figcaption>Leader arm, which the operator moves by its handle. The cube and the follower arm are at the far end.</figcaption>
+      </figure>
+    </div>
+
+    <p>An operator demonstrates the task with the leader arm: moving a cube to a marked target on the table. Each demonstration records camera video and the arm's joint positions, and these recordings train an Action Chunking Transformer (ACT), an imitation learning policy that predicts a short sequence of future actions from each observation. The team chose ACT because it is simple to record and train, trains on a local computer, and predicts action sequences. Its limitations are a dependence on the quality of the demonstrations and a sensitivity to changes in the scene or the camera position.</p>
+
+    <p style="margin-top:1rem">Policy training is in progress. The work so far identified three issues to resolve before the policy completes the task: a low frame rate on the computer, glare in the workspace, and inconsistent demonstrations, whose end point was marked on the table but whose start point was not. Next steps are further ACT training on improved demonstrations, and a test of whether pairing ACT with a stage-aware reward model (SARM), which estimates how far a task has progressed, gives stronger results.</p>
+
+    <p style="margin-top:1rem">Members of the project team also competed in the 2026 SSU Makeathon with ISL Robotics, whose entry, a remote fire response rover carrying a robot arm, won the Best Presentation award.</p>
+  </div>
+</section>
+
+<section class="section" style="background:var(--color-surface); padding-top:0">
+  <div class="container" style="max-width:800px">
+    <h2 style="margin-bottom:1.5rem">Additional Resources</h2>
+    <p style="color:var(--color-text-muted); margin-bottom:1rem; font-size:0.9rem">The team's project presentation, and the open-source hardware and methods the project builds on.</p>
+    <ul class="resource-list">
+      <li><a href="../assets/files/teleop-so101-group-presentation.pdf" target="_blank" rel="noopener">ISL Research Wrapped (project presentation)</a> <span class="resource-note">(Beristain &amp; Calderon)</span></li>
+      <li><a href="https://huggingface.co/docs/lerobot/en/so101" target="_blank" rel="noopener">SO-101 arm build and setup guide (Hugging Face LeRobot documentation)</a></li>
+      <li><a href="https://arxiv.org/abs/2304.13705" target="_blank" rel="noopener">Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware</a> <span class="resource-note">(Zhao, Kumar, Levine &amp; Finn, 2023; introduces ACT)</span></li>
+      <li><a href="https://arxiv.org/abs/2509.25358" target="_blank" rel="noopener">SARM: Stage-Aware Reward Modeling for Long Horizon Robot Manipulation</a> <span class="resource-note">(Chen et al., 2025)</span></li>
+    </ul>
+  </div>
+</section>
+
+<footer class="footer" id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <img src="../assets/logo/isl-logo.svg" alt="ISL">
+        </div>
+        <div class="footer-tagline">Engineering intelligent systems for the real world.</div>
+        <div class="footer-addr">
+          Salazar 2002 / 2008 · 1801 East Cotati Avenue · Rohnert Park, CA 94928<br>
+          shrestsu@sonoma.edu
+        </div>
+      </div>
+      <nav class="footer-nav">
+        <h4>Site</h4>
+        <a href="../research.html">Research</a>
+        <a href="../people.html">People</a>
+        <a href="../publications.html">Publications</a>
+        <a href="../join.html">Join</a>
+        <a href="../donate.html">Give</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Intelligent Systems Lab, Sonoma State University</span>
+      <span>sonomaisl.ai</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
